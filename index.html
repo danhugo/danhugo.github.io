@@ -131,7 +131,7 @@ footer{margin-top:80px;color:var(--slate);font-size:14px;border-top:1px solid va
 
 <article class="work" id="w-simp" style="--c:var(--side)">
   <h3>Open source</h3>
-  <p><a href="https://github.com/danhugo/simp-agent">Simp</a>, a personal agent with long-term memory, MCP tools, sub-agents and approval gates.</p>
+  <p><a href="https://danhugo.github.io/simp-agent/">Simp</a>, a personal agent with long-term memory, MCP tools, sub-agents and approval gates.</p>
 </article>
 
 <article class="work" id="w-kaist" style="--c:var(--research)">
@@ -153,7 +153,7 @@ const rows=[
   {name:"training",        a:m(2026,1), b:m(2026,9),  c:"ship",    t:"w-vision", v:"VLM, LLM",child:1},
   {name:"inference",       a:m(2026,3), b:m(2026,12), c:"ship",    t:"w-serve",  v:"SGLang, B200 / H100",child:1},
   {name:"AX solution",     a:m(2026,1), b:m(2026,12), c:"build",   t:"w-b2b",    v:"Hyundai, Samsung",child:1},
-  {name:"simp.agent",      a:m(2026,10),b:m(2026,12), c:"side",    t:"w-simp",   v:"OSS"},
+  {name:"simp.agent",      a:m(2026,10),b:m(2026,12), c:"side",    t:"w-simp",   v:"OSS", url:"https://danhugo.github.io/simp-agent/"},
 ];
 const axis=document.getElementById('axis');
 [2023,2024,2025,2026].forEach(y=>{const s=document.createElement('span');s.style.left=m(y,1)+'%';s.textContent=y;axis.appendChild(s)});
@@ -165,6 +165,7 @@ rows.forEach((r,i)=>{
   const right=r.b>80;
   el.innerHTML=`<span class="name">${r.name}</span><span class="lane"><span class="bar" style="--c:var(--${r.c});--i:${i};left:${r.a}%;width:${Math.max(r.b-r.a,1.5)}%"></span><span class="val" style="${right?`right:${100-r.a+1}%`:`left:${r.b+1}%`}">${r.v}</span></span>`;
   el.onclick=()=>{
+    if(r.url){location.href=r.url;return}
     document.querySelectorAll('.span.on,.work.on').forEach(x=>x.classList.remove('on'));
     el.classList.add('on');const w=document.getElementById(r.t);w.classList.add('on');
     w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
