@@ -101,78 +101,43 @@ footer{margin-top:80px;color:var(--slate);font-size:14px;border-top:1px solid va
   </div>
 </section>
 
-<h2 id="work">What I've built</h2>
+<h2 id="work">What I do</h2>
 <p class="sub">Select a row in the trace to jump to it.</p>
 
 <article class="work" id="w-harness" style="--c:var(--build)">
-  <h3>Helpy Code harness</h3>
-  <div class="where">Elice, 2026</div>
-  <p>Elice's AI coding agent, built on opencode. I lead the harness work: what the agent sees, which tools it gets and when, and how we know a change helped.</p>
-  <ul>
-    <li>Auto-retry when output hits the token limit (it used to fail silently) and a concise response style moved the heavy-task pass rate on Terminal-Bench 2.0 from <b class="n">48%</b> to <b class="n">57%</b>, at <b class="n">29%</b> lower cost per pass.</li>
-    <li>On-demand tool loading, MCP tools included, sends full tool definitions only when needed: <b class="n">18%</b> fewer tokens per task.</li>
-    <li>Production monitoring with Sentry, OpenTelemetry, Prometheus and Grafana, plus reliability fixes across desktop, CLI and cloud.</li>
-  </ul>
+  <h3>Agent harness and evaluation</h3>
+  <p>Context management, tool loading (MCP included), retries and response style, measured end to end on Terminal-Bench. Best result so far: <b class="n">48% → 57%</b> pass rate on heavy tasks at <b class="n">29%</b> lower cost.</p>
 </article>
 
 <article class="work" id="w-guard" style="--c:var(--build)">
-  <h3>Guard-bench and auto-approve</h3>
-  <div class="where">Elice, 2026</div>
-  <p>A two-layer permission system for the agent: rules settle the clear cases, an LLM judge reviews the rest. Guard-bench is the internal benchmark that keeps it honest: <b class="n">98%</b> of safe actions allowed, <b class="n">100%</b> of credential-access attempts blocked.</p>
+  <h3>Agent safety</h3>
+  <p>Permission systems that let agents act without asking every time: rules plus an LLM judge, tested on my own benchmark. <b class="n">100%</b> of credential-access attempts blocked.</p>
 </article>
 
 <article class="work" id="w-vision" style="--c:var(--ship)">
-  <h3>Table Vision and Blueprint Vision</h3>
-  <div class="where">Elice, 2026, co-developed</div>
-  <ul>
-    <li>A <b class="n">0.9B</b> table-parsing model for Hyundai, fine-tuned on 757K table images: parsing score <b class="n">0.77 → 0.97</b>, ahead of an 8B in-house model.</li>
-    <li>Engineering drawings to 3D CAD code, trained with SFT and GRPO on 1.1M drawings: <b class="n">0.625</b> 3D IoU against the published Ortho2CAD result of 0.560.</li>
-  </ul>
+  <h3>Model training</h3>
+  <p>VLM fine-tuning with SFT and GRPO. A <b class="n">0.9B</b> model I co-developed beat an 8B in-house model at table parsing.</p>
 </article>
 
 <article class="work" id="w-serve" style="--c:var(--ship)">
-  <h3>Self-hosted LLM serving</h3>
-  <div class="where">Elice, 2026</div>
-  <p>GLM, DeepSeek and Qwen served on B200 and H100 GPUs with SGLang, benchmarked by replaying real peak traffic.</p>
+  <h3>Serving and observability</h3>
+  <p>Self-hosted LLMs on B200 and H100 with SGLang and vLLM, load-tested against real peak traffic, monitored with OpenTelemetry and Grafana.</p>
 </article>
 
 <article class="work" id="w-b2b" style="--c:var(--build)">
-  <h3>Enterprise AI delivery</h3>
-  <div class="where">Elice, 2026</div>
-  <p>A multi-agent UX-writing compliance system for Hyundai Motor that cites the guideline rule behind each finding; LLM cheating detection for Samsung SDS coding tests; AI-competency scoring for Gyeonggi Office of Education hiring.</p>
+  <h3>Enterprise delivery</h3>
+  <p>Taking agents from demo to client: compliance and evaluation systems for Hyundai Motor and Samsung SDS.</p>
 </article>
 
 <article class="work" id="w-simp" style="--c:var(--side)">
-  <h3>Simp</h3>
-  <div class="where">Open source, Apache-2.0, <a href="https://github.com/danhugo/simp-agent">github.com/danhugo/simp-agent</a></div>
-  <p>A personal agent that knows its user: long-term memory of goals, projects and routines, lessons kept from past tasks, a customizable persona, and a harness with MCP tools, skills, sub-agents, plan mode and approval gates.</p>
-</article>
-
-<article class="work" id="w-bnf" style="--c:var(--build)">
-  <h3>Plant knowledge graph agent</h3>
-  <div class="where">BNF Technology, 2025</div>
-  <p>A nuclear power plant asset ontology and knowledge graph, with an on-premise agent (Qwen3-8B, vLLM, LangGraph) that answers natural-language questions over it.</p>
+  <h3>Open source</h3>
+  <p><a href="https://github.com/danhugo/simp-agent">Simp</a>, a personal agent with long-term memory, MCP tools, sub-agents and approval gates.</p>
 </article>
 
 <article class="work" id="w-kaist" style="--c:var(--research)">
-  <h3>Image and video super-resolution</h3>
-  <div class="where">AutoID Lab, KAIST, 2022 – 2025</div>
-  <p class="pub">VSRM: A Robust Mamba-Based Framework for Video Super-Resolution<span>ICCV 2025</span></p>
-  <p class="pub">Channel-Partitioned Windowed Attention and Frequency Learning for Single Image Super-Resolution<span>BMVC 2024</span></p>
+  <h3>Research</h3>
+  <p>M.S. at KAIST in image and video super-resolution, published at <b>ICCV 2025</b> and <b>BMVC 2024</b>.</p>
 </article>
-
-<h2>Experience</h2>
-<div class="list">
-  <div><b>AI Engineer</b>, Elice, Seoul</div><div class="r">Jan 2026 – now</div>
-  <div><b>AI Engineer</b>, BNF Technology, Daejeon</div><div class="r">Jun – Dec 2025</div>
-  <div><b>Research Assistant</b>, AutoID Lab, KAIST</div><div class="r">Sep 2022 – Feb 2025</div>
-</div>
-
-<h2>Education</h2>
-<div class="list">
-  <div><b>M.S. Computer Science</b>, KAIST</div><div class="r">2022 – 2025</div>
-  <div><b>B.S. Electronics and Telecommunications</b>, Hanoi University of Science and Technology</div><div class="r">2016 – 2021</div>
-</div>
 
 <footer>© 2026 Hung Dao</footer>
 </main>
@@ -182,7 +147,7 @@ const START=2022*12+8, END=2026*12+12, SPAN=END-START;
 const m=(y,mo)=>(y*12+mo-1-START)/SPAN*100;
 const rows=[
   {name:"kaist.research",  a:m(2022,9), b:m(2025,2),  c:"research",t:"w-kaist",  v:"ICCV '25, BMVC '24"},
-  {name:"bnf.kg_agent",    a:m(2025,6), b:m(2025,12), c:"build",   t:"w-bnf",    v:"LangGraph"},
+  {name:"bnf.kg_agent",    a:m(2025,6), b:m(2025,12), c:"build",   t:"w-harness",v:"LangGraph"},
   {name:"elice.helpy_code",a:m(2026,1), b:m(2026,12), c:"build",   t:"w-harness",v:"pass 48→57%"},
   {name:"guard_bench",     a:m(2026,2), b:m(2026,12), c:"build",   t:"w-guard",  v:"100% blocked",child:1},
   {name:"vision.sft_grpo", a:m(2026,1), b:m(2026,9),  c:"ship",    t:"w-vision", v:"0.77→0.97",child:1},
