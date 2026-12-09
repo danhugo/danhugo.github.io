@@ -14,6 +14,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#0c0a09;--fg:#f5f5f4;--mut:#a8a29e;--line:#292524;--card:#1c1917;--acc:#60a5fa}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+nav{display:flex;gap:18px;font-size:14px;margin-bottom:40px}nav a{color:var(--mut)}
 main{max-width:760px;margin:0 auto;padding:56px 20px 80px}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 h1{font-size:34px;margin:0 0 6px;letter-spacing:-.02em}
@@ -33,6 +34,7 @@ footer{margin-top:64px;color:var(--mut);font-size:14px}
 </head>
 <body>
 <main>
+<nav><a href="#work">Work</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="https://github.com/danhugo">GitHub</a></nav>
 <header>
   <h1>Hung Dao</h1>
   <p class="tag">AI Engineer building production LLM agents: harness design, evaluation, self-hosted LLM serving and VLM fine-tuning. Based in Seoul.</p>
@@ -43,10 +45,13 @@ footer{margin-top:64px;color:var(--mut);font-size:14px}
   </div>
 </header>
 
+<h2>Now</h2>
+<p>Leading harness work on <b>Helpy Code</b> at Elice (evaluation, context efficiency, tool loading, safety) and building <a href="https://github.com/danhugo/simp-agent">Simp</a>, an open-source personal agent with long-term memory, on the side. Open to AI/LLM engineering roles: remote, or hybrid in Singapore, Vietnam, Malaysia or Korea.</p>
+
 <h2>About</h2>
 <p>I work across the full path from model to customer: fine-tuning models, serving them on GPUs, building the agent harness around them, and delivering AI solutions to enterprise clients. I'm currently an AI Engineer at <b>Elice</b>, where I lead harness work on Helpy Code, a production coding agent. I hold an M.S. in Computer Science from <b>KAIST</b>.</p>
 
-<h2>Selected work</h2>
+<h2 id="work">Selected work</h2>
 
 <div class="card">
   <h3>Helpy Code: agent harness for long tasks</h3>
@@ -91,12 +96,12 @@ footer{margin-top:64px;color:var(--mut);font-size:14px}
   <div class="chips"><span>Memory</span><span>MCP</span><span>Sub-agents</span></div>
 </div>
 
-<h2>Experience</h2>
+<h2 id="experience">Experience</h2>
 <div class="row"><div><b>AI Engineer</b>, Elice · Seoul</div><div class="meta">Jan 2026 – Present</div></div>
 <div class="row"><div><b>AI Engineer</b>, BNF Technology · Daejeon</div><div class="meta">Jun 2025 – Dec 2025</div></div>
 <div class="row"><div><b>Research Assistant</b>, AutoID Lab, KAIST</div><div class="meta">Sep 2022 – Feb 2025</div></div>
 
-<h2>Publications</h2>
+<h2 id="publications">Publications</h2>
 <p><b>VSRM: A Robust Mamba-Based Framework for Video Super-Resolution</b><br><span class="meta">ICCV 2025</span></p>
 <p><b>Channel-Partitioned Windowed Attention and Frequency Learning for Single Image Super-Resolution</b><br><span class="meta">BMVC 2024</span></p>
 
