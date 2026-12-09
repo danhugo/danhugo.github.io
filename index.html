@@ -3,113 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hung Dao · AI Engineer</title>
-<meta name="description" content="Hung Dao, AI Engineer building production LLM agents: harness design, evaluation, self-hosted LLM serving and VLM fine-tuning.">
-<meta property="og:title" content="Hung Dao · AI Engineer">
+<title>Hung Dao, AI Engineer</title>
+<meta name="description" content="Hung Dao builds production LLM agents: harness design, evaluation, self-hosted serving and VLM fine-tuning.">
+<meta property="og:title" content="Hung Dao, AI Engineer">
 <meta property="og:description" content="Production LLM agents: harness, evaluation, serving, fine-tuning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafaf9;--fg:#1c1917;--mut:#57534e;--line:#e7e5e4;--card:#fff;--acc:#2563eb}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0a09;--fg:#f5f5f4;--mut:#a8a29e;--line:#292524;--card:#1c1917;--acc:#60a5fa}}
+:root{
+  --paper:#F4F6F3; --ink:#18232C; --slate:#5A6872; --rule:#D5DBD6;
+  --research:#5E7D4A; --build:#2F5DA8; --ship:#B07A1F; --side:#8A4F7D;
+  --track:#E6EAE5;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#141B21;--ink:#E4E9E4;--slate:#93A0A8;--rule:#2A353D;
+  --research:#8FB07A;--build:#7EA3E6;--ship:#D9A651;--side:#C489B7;--track:#1D262D}
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
-nav{display:flex;gap:18px;font-size:14px;margin-bottom:40px}nav a{color:var(--mut)}
-main{max-width:760px;margin:0 auto;padding:56px 20px 80px}
-a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-h1{font-size:34px;margin:0 0 6px;letter-spacing:-.02em}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:56px 0 16px}
-h3{margin:0 0 4px;font-size:18px}
-.tag{color:var(--mut);font-size:18px;margin:0 0 18px}
-.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:500}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
-.meta{color:var(--mut);font-size:14px;margin-bottom:8px}
-.num{font-weight:600}
-ul{padding-left:20px;margin:8px 0 0}li{margin:4px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mut)}
-.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer{margin-top:64px;color:var(--mut);font-size:14px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--build)}
+:focus-visible{outline:2px solid var(--build);outline-offset:3px;border-radius:2px}
+.wrap{max-width:780px;margin:0 auto;padding:64px 20px 96px}
+
+h1{font-size:clamp(44px,9vw,76px);line-height:.95;font-weight:800;letter-spacing:-.035em;margin:0}
+.lede{font-size:21px;line-height:1.45;max-width:34ch;margin:20px 0 0}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;color:var(--slate);font-size:15px}
+
+.trace{margin:56px 0 8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
+.trace-head{display:flex;justify-content:space-between;color:var(--slate);padding:0 0 8px;border-bottom:1px solid var(--rule)}
+.axis{position:relative;height:22px;color:var(--slate)}
+.axis span{position:absolute;top:4px;transform:translateX(-50%)}
+.span{display:grid;grid-template-columns:minmax(120px,190px) 1fr;align-items:center;gap:12px;padding:5px 0;cursor:pointer;border:0;background:none;color:inherit;font:inherit;width:100%;text-align:left}
+.span .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.span .lane{position:relative;height:16px;background:var(--track);border-radius:2px}
+.span .bar{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--c);transform-origin:left}
+.span .val{position:absolute;top:-1px;font-size:11.5px;white-space:nowrap;color:var(--slate)}
+.span.child .name{padding-left:16px;color:var(--slate)}
+.span.child .name::before{content:"└ ";opacity:.6}
+.span:hover .bar,.span.on .bar{filter:brightness(1.12)}
+.span.on .name{color:var(--ink);font-weight:500}
+@media (prefers-reduced-motion:no-preference){
+  .bar{animation:grow .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*90ms + 150ms)}
+  @keyframes grow{from{transform:scaleX(0)}}
+}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;color:var(--slate);font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+h2{font-size:26px;letter-spacing:-.02em;margin:72px 0 6px;font-weight:700}
+.sub{color:var(--slate);margin:0 0 24px}
+.work{border-left:3px solid var(--c);padding:2px 0 2px 18px;margin:0 0 30px;transition:background .2s}
+.work.on{background:linear-gradient(90deg,var(--track),transparent 70%)}
+.work h3{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
+.work .where{color:var(--slate);font-size:15px;margin:2px 0 8px}
+.work p{margin:0 0 6px;max-width:62ch}
+.work ul{margin:6px 0 0;padding-left:18px;max-width:62ch}
+.work li{margin:4px 0}
+b.n{font-weight:700;font-variant-numeric:tabular-nums}
+
+.list{display:grid;grid-template-columns:1fr auto;gap:10px 20px;max-width:680px}
+.list .r{color:var(--slate);font-size:15px;white-space:nowrap;text-align:right}
+.pub{margin:0 0 14px;max-width:62ch}
+.pub span{color:var(--slate);font-size:15px;display:block}
+footer{margin-top:80px;color:var(--slate);font-size:14px;border-top:1px solid var(--rule);padding-top:18px}
+@media (max-width:560px){
+  .span{grid-template-columns:110px 1fr;gap:8px}
+  .span .val{display:none}
+  .list{grid-template-columns:1fr}.list .r{text-align:left;margin-top:-8px}
+}
 </style>
 </head>
 <body>
-<main>
-<nav><a href="#work">Work</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="https://github.com/danhugo">GitHub</a></nav>
+<main class="wrap">
+
 <header>
   <h1>Hung Dao</h1>
-  <p class="tag">AI Engineer building production LLM agents: harness design, evaluation, self-hosted LLM serving and VLM fine-tuning. Based in Seoul.</p>
-  <div class="links">
-    <a href="mailto:hungdd2604@gmail.com">Email</a>
+  <p class="lede">I build LLM agents that hold up in production: the harness, the evals, the GPUs they run on and the models inside them.</p>
+  <div class="contact">
+    <span>Seoul, Korea</span>
+    <a href="mailto:hungdd2604@gmail.com">hungdd2604@gmail.com</a>
     <a href="https://github.com/danhugo">GitHub</a>
     <a href="https://linkedin.com/in/duy-hung-dao">LinkedIn</a>
   </div>
 </header>
 
-<h2>Now</h2>
-<p>Leading harness work on <b>Helpy Code</b> at Elice (evaluation, context efficiency, tool loading, safety) and building <a href="https://github.com/danhugo/simp-agent">Simp</a>, an open-source personal agent with long-term memory, on the side. Open to AI/LLM engineering roles: remote, or hybrid in Singapore, Vietnam, Malaysia or Korea.</p>
+<section class="trace" aria-label="Career timeline drawn as a trace">
+  <div class="trace-head"><span>trace: career</span><span>2022 – now</span></div>
+  <div class="span" style="pointer-events:none" aria-hidden="true"><span></span><div class="axis" id="axis"></div></div>
+  <div id="spans"></div>
+  <div class="legend">
+    <span><i style="background:var(--research)"></i>research</span>
+    <span><i style="background:var(--build)"></i>agents and evals</span>
+    <span><i style="background:var(--ship)"></i>models and serving</span>
+    <span><i style="background:var(--side)"></i>open source</span>
+  </div>
+</section>
 
-<h2>About</h2>
-<p>I work across the full path from model to customer: fine-tuning models, serving them on GPUs, building the agent harness around them, and delivering AI solutions to enterprise clients. I'm currently an AI Engineer at <b>Elice</b>, where I lead harness work on Helpy Code, a production coding agent. I hold an M.S. in Computer Science from <b>KAIST</b>.</p>
+<h2 id="work">What I've built</h2>
+<p class="sub">Select a row in the trace to jump to it.</p>
 
-<h2 id="work">Selected work</h2>
-
-<div class="card">
-  <h3>Helpy Code: agent harness for long tasks</h3>
-  <div class="meta">Elice · 2026</div>
-  Optimized the harness of Elice's AI coding agent (built on opencode) for long Terminal-Bench 2.0 tasks.
+<article class="work" id="w-harness" style="--c:var(--build)">
+  <h3>Helpy Code harness</h3>
+  <div class="where">Elice, 2026</div>
+  <p>Elice's AI coding agent, built on opencode. I lead the harness work: what the agent sees, which tools it gets and when, and how we know a change helped.</p>
   <ul>
-    <li>Auto-retry when output hits the token limit, plus a concise response style: heavy-task pass rate <span class="num">48% → 57%</span> at <span class="num">29% lower cost</span> per pass.</li>
-    <li>On-demand tool loading (including MCP tools): <span class="num">18% fewer tokens</span> per task.</li>
-    <li>Production monitoring with Sentry, OpenTelemetry, Prometheus and Grafana.</li>
+    <li>Auto-retry when output hits the token limit (it used to fail silently) and a concise response style moved the heavy-task pass rate on Terminal-Bench 2.0 from <b class="n">48%</b> to <b class="n">57%</b>, at <b class="n">29%</b> lower cost per pass.</li>
+    <li>On-demand tool loading, MCP tools included, sends full tool definitions only when needed: <b class="n">18%</b> fewer tokens per task.</li>
+    <li>Production monitoring with Sentry, OpenTelemetry, Prometheus and Grafana, plus reliability fixes across desktop, CLI and cloud.</li>
   </ul>
-  <div class="chips"><span>Agent harness</span><span>MCP</span><span>Evaluation</span><span>OpenTelemetry</span></div>
-</div>
+</article>
 
-<div class="card">
-  <h3>Guard-bench: safe auto-approval for agents</h3>
-  <div class="meta">Elice · 2026</div>
-  A 2-layer auto-approve permission system (rules + LLM judge) and an internal safety benchmark to test it: <span class="num">98%</span> of safe actions allowed, <span class="num">100%</span> of credential-access attempts blocked.
-  <div class="chips"><span>Agent safety</span><span>LLM-as-judge</span><span>Benchmarking</span></div>
-</div>
+<article class="work" id="w-guard" style="--c:var(--build)">
+  <h3>Guard-bench and auto-approve</h3>
+  <div class="where">Elice, 2026</div>
+  <p>A two-layer permission system for the agent: rules settle the clear cases, an LLM judge reviews the rest. Guard-bench is the internal benchmark that keeps it honest: <b class="n">98%</b> of safe actions allowed, <b class="n">100%</b> of credential-access attempts blocked.</p>
+</article>
 
-<div class="card">
-  <h3>Helpy Table Vision &amp; Blueprint Vision</h3>
-  <div class="meta">Elice · 2026 · co-developed</div>
+<article class="work" id="w-vision" style="--c:var(--ship)">
+  <h3>Table Vision and Blueprint Vision</h3>
+  <div class="where">Elice, 2026, co-developed</div>
   <ul>
-    <li>A 0.9B table-parsing VLM fine-tuned on 757K table images: parsing score <span class="num">0.77 → 0.97</span>, beating an 8B in-house model.</li>
-    <li>Engineering drawings to 3D CAD code, trained with SFT + GRPO on 1.1M drawings: <span class="num">0.625</span> vs. 0.560 3D IoU over the published Ortho2CAD result.</li>
+    <li>A <b class="n">0.9B</b> table-parsing model for Hyundai, fine-tuned on 757K table images: parsing score <b class="n">0.77 → 0.97</b>, ahead of an 8B in-house model.</li>
+    <li>Engineering drawings to 3D CAD code, trained with SFT and GRPO on 1.1M drawings: <b class="n">0.625</b> 3D IoU against the published Ortho2CAD result of 0.560.</li>
   </ul>
-  <div class="chips"><span>VLM fine-tuning</span><span>SFT</span><span>GRPO</span><span>verl</span></div>
-</div>
+</article>
 
-<div class="card">
+<article class="work" id="w-serve" style="--c:var(--ship)">
   <h3>Self-hosted LLM serving</h3>
-  <div class="meta">Elice · 2026</div>
-  Served GLM, DeepSeek and Qwen on B200 and H100 GPUs with SGLang, and benchmarked serving performance by replaying real peak traffic.
-  <div class="chips"><span>SGLang</span><span>vLLM</span><span>GPU serving</span></div>
+  <div class="where">Elice, 2026</div>
+  <p>GLM, DeepSeek and Qwen served on B200 and H100 GPUs with SGLang, benchmarked by replaying real peak traffic.</p>
+</article>
+
+<article class="work" id="w-b2b" style="--c:var(--build)">
+  <h3>Enterprise AI delivery</h3>
+  <div class="where">Elice, 2026</div>
+  <p>A multi-agent UX-writing compliance system for Hyundai Motor that cites the guideline rule behind each finding; LLM cheating detection for Samsung SDS coding tests; AI-competency scoring for Gyeonggi Office of Education hiring.</p>
+</article>
+
+<article class="work" id="w-simp" style="--c:var(--side)">
+  <h3>Simp</h3>
+  <div class="where">Open source, Apache-2.0, <a href="https://github.com/danhugo/simp-agent">github.com/danhugo/simp-agent</a></div>
+  <p>A personal agent that knows its user: long-term memory of goals, projects and routines, lessons kept from past tasks, a customizable persona, and a harness with MCP tools, skills, sub-agents, plan mode and approval gates.</p>
+</article>
+
+<article class="work" id="w-bnf" style="--c:var(--build)">
+  <h3>Plant knowledge graph agent</h3>
+  <div class="where">BNF Technology, 2025</div>
+  <p>A nuclear power plant asset ontology and knowledge graph, with an on-premise agent (Qwen3-8B, vLLM, LangGraph) that answers natural-language questions over it.</p>
+</article>
+
+<article class="work" id="w-kaist" style="--c:var(--research)">
+  <h3>Image and video super-resolution</h3>
+  <div class="where">AutoID Lab, KAIST, 2022 – 2025</div>
+  <p class="pub">VSRM: A Robust Mamba-Based Framework for Video Super-Resolution<span>ICCV 2025</span></p>
+  <p class="pub">Channel-Partitioned Windowed Attention and Frequency Learning for Single Image Super-Resolution<span>BMVC 2024</span></p>
+</article>
+
+<h2>Experience</h2>
+<div class="list">
+  <div><b>AI Engineer</b>, Elice, Seoul</div><div class="r">Jan 2026 – now</div>
+  <div><b>AI Engineer</b>, BNF Technology, Daejeon</div><div class="r">Jun – Dec 2025</div>
+  <div><b>Research Assistant</b>, AutoID Lab, KAIST</div><div class="r">Sep 2022 – Feb 2025</div>
 </div>
-
-<div class="card">
-  <h3>Simp: open-source personal AI agent</h3>
-  <div class="meta">Side project · Apache-2.0 · <a href="https://github.com/danhugo/simp-agent">github.com/danhugo/simp-agent</a></div>
-  A personal agent that knows its user: long-term memory of goals, projects and routines plus lessons from past tasks, a customizable persona, and a harness with MCP tools, skills, sub-agents, plan mode and approval gates.
-  <div class="chips"><span>Memory</span><span>MCP</span><span>Sub-agents</span></div>
-</div>
-
-<h2 id="experience">Experience</h2>
-<div class="row"><div><b>AI Engineer</b>, Elice · Seoul</div><div class="meta">Jan 2026 – Present</div></div>
-<div class="row"><div><b>AI Engineer</b>, BNF Technology · Daejeon</div><div class="meta">Jun 2025 – Dec 2025</div></div>
-<div class="row"><div><b>Research Assistant</b>, AutoID Lab, KAIST</div><div class="meta">Sep 2022 – Feb 2025</div></div>
-
-<h2 id="publications">Publications</h2>
-<p><b>VSRM: A Robust Mamba-Based Framework for Video Super-Resolution</b><br><span class="meta">ICCV 2025</span></p>
-<p><b>Channel-Partitioned Windowed Attention and Frequency Learning for Single Image Super-Resolution</b><br><span class="meta">BMVC 2024</span></p>
 
 <h2>Education</h2>
-<div class="row"><div><b>M.S. Computer Science</b>, KAIST</div><div class="meta">2022 – 2025</div></div>
-<div class="row"><div><b>B.S. Electronics &amp; Telecommunications</b>, Hanoi University of Science and Technology</div><div class="meta">2016 – 2021</div></div>
+<div class="list">
+  <div><b>M.S. Computer Science</b>, KAIST</div><div class="r">2022 – 2025</div>
+  <div><b>B.S. Electronics and Telecommunications</b>, Hanoi University of Science and Technology</div><div class="r">2016 – 2021</div>
+</div>
 
-<footer>© 2026 Hung Dao</footer>
+<footer>Open to AI and LLM engineering roles: remote, or hybrid in Singapore, Vietnam, Malaysia or Korea.</footer>
 </main>
+
+<script>
+const START=2022*12+8, END=2026*12+12, SPAN=END-START;
+const m=(y,mo)=>(y*12+mo-1-START)/SPAN*100;
+const rows=[
+  {name:"kaist.research",  a:m(2022,9), b:m(2025,2),  c:"research",t:"w-kaist",  v:"ICCV '25, BMVC '24"},
+  {name:"bnf.kg_agent",    a:m(2025,6), b:m(2025,12), c:"build",   t:"w-bnf",    v:"LangGraph"},
+  {name:"elice.helpy_code",a:m(2026,1), b:m(2026,12), c:"build",   t:"w-harness",v:"pass 48→57%"},
+  {name:"guard_bench",     a:m(2026,2), b:m(2026,12), c:"build",   t:"w-guard",  v:"100% blocked",child:1},
+  {name:"vision.sft_grpo", a:m(2026,1), b:m(2026,9),  c:"ship",    t:"w-vision", v:"0.77→0.97",child:1},
+  {name:"serve.sglang",    a:m(2026,3), b:m(2026,12), c:"ship",    t:"w-serve",  v:"B200 / H100",child:1},
+  {name:"b2b.delivery",    a:m(2026,1), b:m(2026,12), c:"build",   t:"w-b2b",    v:"Hyundai, SDS",child:1},
+  {name:"simp.agent",      a:m(2026,10),b:m(2026,12), c:"side",    t:"w-simp",   v:"OSS"},
+];
+const axis=document.getElementById('axis');
+[2023,2024,2025,2026].forEach(y=>{const s=document.createElement('span');s.style.left=m(y,1)+'%';s.textContent=y;axis.appendChild(s)});
+const box=document.getElementById('spans');
+rows.forEach((r,i)=>{
+  const el=document.createElement('button');
+  el.className='span'+(r.child?' child':'');el.type='button';
+  el.setAttribute('aria-label',r.name+': '+r.v);
+  const right=r.b>80;
+  el.innerHTML=`<span class="name">${r.name}</span><span class="lane"><span class="bar" style="--c:var(--${r.c});--i:${i};left:${r.a}%;width:${Math.max(r.b-r.a,1.5)}%"></span><span class="val" style="${right?`right:${100-r.a+1}%`:`left:${r.b+1}%`}">${r.v}</span></span>`;
+  el.onclick=()=>{
+    document.querySelectorAll('.span.on,.work.on').forEach(x=>x.classList.remove('on'));
+    el.classList.add('on');const w=document.getElementById(r.t);w.classList.add('on');
+    w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  };
+  box.appendChild(el);
+});
+</script>
 </body>
 </html>
