@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hung Dao · AI Engineer</title>
+<meta name="description" content="Hung Dao, AI Engineer building production LLM agents: harness design, evaluation, self-hosted LLM serving and VLM fine-tuning.">
+<meta property="og:title" content="Hung Dao · AI Engineer">
+<meta property="og:description" content="Production LLM agents: harness, evaluation, serving, fine-tuning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--mut:#57534e;--line:#e7e5e4;--card:#fff;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a09;--fg:#f5f5f4;--mut:#a8a29e;--line:#292524;--card:#1c1917;--acc:#60a5fa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:34px;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:56px 0 16px}
+h3{margin:0 0 4px;font-size:18px}
+.tag{color:var(--mut);font-size:18px;margin:0 0 18px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.meta{color:var(--mut);font-size:14px;margin-bottom:8px}
+.num{font-weight:600}
+ul{padding-left:20px;margin:8px 0 0}li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{margin-top:64px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Hung Dao</h1>
+  <p class="tag">AI Engineer building production LLM agents: harness design, evaluation, self-hosted LLM serving and VLM fine-tuning. Based in Seoul.</p>
+  <div class="links">
+    <a href="mailto:hungdd2604@gmail.com">Email</a>
+    <a href="https://github.com/danhugo">GitHub</a>
+    <a href="https://linkedin.com/in/duy-hung-dao">LinkedIn</a>
+  </div>
+</header>
+
+<h2>About</h2>
+<p>I work across the full path from model to customer: fine-tuning models, serving them on GPUs, building the agent harness around them, and delivering AI solutions to enterprise clients. I'm currently an AI Engineer at <b>Elice</b>, where I lead harness work on Helpy Code, a production coding agent. I hold an M.S. in Computer Science from <b>KAIST</b>.</p>
+
+<h2>Selected work</h2>
+
+<div class="card">
+  <h3>Helpy Code: agent harness for long tasks</h3>
+  <div class="meta">Elice · 2026</div>
+  Optimized the harness of Elice's AI coding agent (built on opencode) for long Terminal-Bench 2.0 tasks.
+  <ul>
+    <li>Auto-retry when output hits the token limit, plus a concise response style: heavy-task pass rate <span class="num">48% → 57%</span> at <span class="num">29% lower cost</span> per pass.</li>
+    <li>On-demand tool loading (including MCP tools): <span class="num">18% fewer tokens</span> per task.</li>
+    <li>Production monitoring with Sentry, OpenTelemetry, Prometheus and Grafana.</li>
+  </ul>
+  <div class="chips"><span>Agent harness</span><span>MCP</span><span>Evaluation</span><span>OpenTelemetry</span></div>
+</div>
+
+<div class="card">
+  <h3>Guard-bench: safe auto-approval for agents</h3>
+  <div class="meta">Elice · 2026</div>
+  A 2-layer auto-approve permission system (rules + LLM judge) and an internal safety benchmark to test it: <span class="num">98%</span> of safe actions allowed, <span class="num">100%</span> of credential-access attempts blocked.
+  <div class="chips"><span>Agent safety</span><span>LLM-as-judge</span><span>Benchmarking</span></div>
+</div>
+
+<div class="card">
+  <h3>Helpy Table Vision &amp; Blueprint Vision</h3>
+  <div class="meta">Elice · 2026 · co-developed</div>
+  <ul>
+    <li>A 0.9B table-parsing VLM fine-tuned on 757K table images: parsing score <span class="num">0.77 → 0.97</span>, beating an 8B in-house model.</li>
+    <li>Engineering drawings to 3D CAD code, trained with SFT + GRPO on 1.1M drawings: <span class="num">0.625</span> vs. 0.560 3D IoU over the published Ortho2CAD result.</li>
+  </ul>
+  <div class="chips"><span>VLM fine-tuning</span><span>SFT</span><span>GRPO</span><span>verl</span></div>
+</div>
+
+<div class="card">
+  <h3>Self-hosted LLM serving</h3>
+  <div class="meta">Elice · 2026</div>
+  Served GLM, DeepSeek and Qwen on B200 and H100 GPUs with SGLang, and benchmarked serving performance by replaying real peak traffic.
+  <div class="chips"><span>SGLang</span><span>vLLM</span><span>GPU serving</span></div>
+</div>
+
+<div class="card">
+  <h3>Simp: open-source personal AI agent</h3>
+  <div class="meta">Side project · Apache-2.0 · <a href="https://github.com/danhugo/simp-agent">github.com/danhugo/simp-agent</a></div>
+  A personal agent that knows its user: long-term memory of goals, projects and routines plus lessons from past tasks, a customizable persona, and a harness with MCP tools, skills, sub-agents, plan mode and approval gates.
+  <div class="chips"><span>Memory</span><span>MCP</span><span>Sub-agents</span></div>
+</div>
+
+<h2>Experience</h2>
+<div class="row"><div><b>AI Engineer</b>, Elice · Seoul</div><div class="meta">Jan 2026 – Present</div></div>
+<div class="row"><div><b>AI Engineer</b>, BNF Technology · Daejeon</div><div class="meta">Jun 2025 – Dec 2025</div></div>
+<div class="row"><div><b>Research Assistant</b>, AutoID Lab, KAIST</div><div class="meta">Sep 2022 – Feb 2025</div></div>
+
+<h2>Publications</h2>
+<p><b>VSRM: A Robust Mamba-Based Framework for Video Super-Resolution</b><br><span class="meta">ICCV 2025</span></p>
+<p><b>Channel-Partitioned Windowed Attention and Frequency Learning for Single Image Super-Resolution</b><br><span class="meta">BMVC 2024</span></p>
+
+<h2>Education</h2>
+<div class="row"><div><b>M.S. Computer Science</b>, KAIST</div><div class="meta">2022 – 2025</div></div>
+<div class="row"><div><b>B.S. Electronics &amp; Telecommunications</b>, Hanoi University of Science and Technology</div><div class="meta">2016 – 2021</div></div>
+
+<footer>© 2026 Hung Dao</footer>
+</main>
+</body>
+</html>
